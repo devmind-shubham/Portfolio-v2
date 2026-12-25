@@ -41,13 +41,14 @@ export default function Navbar() {
 
   return (
     <motion.nav
+      layoutRoot
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      className={`fixed top-0 left-0 right-0 z-50 py-4 transition-[background-color,box-shadow] duration-300 ${
         scrolled
-          ? 'bg-[#080B12]/85 backdrop-blur-xl border-b border-white/[0.06] py-3'
-          : 'bg-transparent py-5'
+          ? 'bg-[#080B12]/85 backdrop-blur-xl shadow-lg shadow-black/50'
+          : 'bg-transparent'
       }`}
       role="navigation"
       aria-label="Main navigation"
@@ -67,7 +68,7 @@ export default function Navbar() {
             <a
               key={link.label}
               href={link.href}
-              className={`relative px-4 py-2 text-sm font-medium rounded-lg transition-colors duration-200 ${
+              className={`group relative px-4 py-2 text-sm font-medium rounded-lg transition-colors duration-200 ${
                 activeSection === link.href.slice(1)
                   ? 'text-white'
                   : 'text-[#94A3B8] hover:text-white'
@@ -76,8 +77,14 @@ export default function Navbar() {
               {activeSection === link.href.slice(1) && (
                 <motion.span
                   layoutId="activeNav"
-                  className="absolute inset-0 bg-white/[0.08] rounded-lg"
+                  className="absolute inset-x-4 bottom-1 h-px bg-gradient-to-r from-violet-500 to-cyan-500"
                   transition={{ type: 'spring', bounce: 0.15, duration: 0.5 }}
+                />
+              )}
+              {activeSection !== link.href.slice(1) && (
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-4 bottom-1 h-px bg-gradient-to-r from-violet-500 to-cyan-500 origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100 group-focus-visible:scale-x-100"
                 />
               )}
               <span className="relative z-10">{link.label}</span>
